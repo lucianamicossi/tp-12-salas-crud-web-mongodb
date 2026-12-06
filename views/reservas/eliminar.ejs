@@ -1,0 +1,47 @@
+<section class="pagina">
+
+  <h2><%= seccion %></h2>
+
+  <h3>Confirmar eliminación de reserva #<%= reservaId %></h3>
+
+  <div class="mensaje-error" role="alert">
+    <strong>Atención: esta acción es permanente.</strong>
+    <p>Si confirmás, la reserva se eliminará definitivamente de la base de datos.</p>
+  </div>
+
+  <% if (typeof error !== "undefined" && error) { %>
+    <div class="mensaje-error" role="alert">
+      <p><%= error %></p>
+    </div>
+  <% } %>
+
+  <div class="campo">
+    <p><strong>Estudiante:</strong> <%= reserva.estudiante %></p>
+    <p><strong>Email:</strong> <%= reserva.email %></p>
+    <p><strong>Sala:</strong> <%= reserva.sala %></p>
+    <p><strong>Fecha:</strong> <%= reserva.fecha %></p>
+    <p><strong>Turno:</strong> <%= reserva.turno %></p>
+    <p><strong>Personas:</strong> <%= reserva.personas %></p>
+    <p><strong>Estado:</strong> <%= reserva.estado %></p>
+  </div>
+
+  <form action="/reservas/<%= reservaId %>/eliminar" method="POST">
+
+    <input type="hidden" name="confirmar" value="si">
+
+    <div class="acciones">
+      <button type="submit" class="boton">
+        Confirmar eliminación
+      </button>
+
+      <a
+        href="/reservas/<%= reservaId %>"
+        class="boton boton-secundario"
+      >
+        Cancelar
+      </a>
+    </div>
+
+  </form>
+
+</section>

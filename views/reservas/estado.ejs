@@ -1,0 +1,54 @@
+<section class="pagina">
+
+  <h2><%= seccion %></h2>
+
+  <h3>Cambiar estado de la reserva #<%= reservaId %></h3>
+
+  <% if (typeof error !== "undefined" && error) { %>
+    <div class="mensaje-error" role="alert">
+      <strong>No se pudo cambiar el estado.</strong>
+      <p><%= error %></p>
+    </div>
+  <% } %>
+
+  <div class="campo">
+    <p><strong>Estudiante:</strong> <%= reserva.estudiante %></p>
+    <p><strong>Sala:</strong> <%= reserva.sala %></p>
+    <p><strong>Fecha:</strong> <%= reserva.fecha %></p>
+    <p><strong>Turno:</strong> <%= reserva.turno %></p>
+    <p><strong>Estado actual:</strong> <%= reserva.estado %></p>
+  </div>
+
+  <form action="/reservas/<%= reservaId %>/estado" method="POST">
+
+    <div class="campo">
+      <label for="estado">Nuevo estado</label>
+
+      <select id="estado" name="estado" required>
+        <% estadosPermitidos.forEach((opcion) => { %>
+          <option
+            value="<%= opcion %>"
+            <%= estado === opcion ? "selected" : "" %>
+          >
+            <%= opcion === "pendiente" ? "Pendiente" : "Confirmada" %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="acciones">
+      <button type="submit" class="boton">
+        Guardar estado
+      </button>
+
+      <a
+        href="/reservas/<%= reservaId %>"
+        class="boton boton-secundario"
+      >
+        Cancelar
+      </a>
+    </div>
+
+  </form>
+
+</section>
